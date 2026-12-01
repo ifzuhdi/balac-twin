@@ -1,0 +1,32 @@
+balac-twin Drafts
+
+System-of-Interest
+System Name: Balac Twin
+Physical Elements: 
+Micro Controller Unit: ESP32-PICO-D4
+Actuators: Two servo 360° motors
+Motor Slave: STM32F030F4P6 (motor sub-controller on I2C 0x38 driving the L9110S)
+Battery sensing: AXP192
+Rechargeable/Replaceable 16340 battery
+MPU6886 IMU Sensor
+Mechanical: The chassis (rigid body,)2 wheels, 2 wheels connectors, 2 screws
+Software Elements: 
+Embedded Firmware: C++ FreeRTOS firmware on the ESP32 for sensor sampling, wireless telemetry streaming, and I2C motor control
+Host Middleware Bridge: Ingests wireless telemetry from the ESP32, publishes ROS2 topics and state transform to the visualization tool
+Control Algorithm: PID closed-loop algorithm, MPC, Reinforcement Learning
+Pendulum Dynamics: state-space model
+3D Geometry: parametric URDF or meshes to represent the M5Stack BALA-C PLUS ESP32 self-balancing robot
+
+External and Boundary Interaction
+Human Operator: 
+Runtime Operator: powers system on/off, observes the 3D visualization, performs manual testing, monitors the battery state
+Developer: Assembles the robot, authors SysML v2 models, flashes C++ firmware via USB, deploys C++ ROS2 updates, updates and deploys the control logic
+Enabling Infrastructure:
+Linux OS: provides computational resources, runs the visualization tools
+Local Wi-Fi Network: provides runtime telemetry communication
+USB: provides the wired data link used to flash firmware
+External Power Supply: charges the battery
+External Tool:
+Rviz2 or Foxglove: consumes the ROS2 topics and URDF of SoI, renders the 3D graphics with movements based on subscribed ROS2 topics on screen, displays battery state
+Physical Environment:
+Room Environment: Obstacles, floor surface, physical disturbances
