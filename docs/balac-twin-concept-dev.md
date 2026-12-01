@@ -7,17 +7,19 @@
 
 #### 1.1.1 Physical Elements
 
+Description: The physical system is M5Stack BALA-C PLUS ESP32 Self-Balancing Robot Kit with the physical elements stated below.
+
 - Microcontroller Unit: ESP32-PICO-D4
-- Actuators: Two 360° servo motors
+- Actuators: 2x 360° servo motors
 - Motor Slave: STM32F030F4P6 (motor sub-controller on I2C 0x38 driving the L9110S)
 - Battery Sensing: AXP192
 - Battery: Rechargeable/replaceable 16340 cell
 - IMU Sensor: MPU6886
 - Mechanical:
   - Chassis (rigid body)
-  - 2 wheels
-  - 2 wheel connectors
-  - 2 screws
+  - 2x wheels
+  - 2x wheel connectors
+  - 2x screws
 
 #### 1.1.2 Software Elements
 
@@ -87,6 +89,23 @@
 
 - **Digital Shadow**: The unidirectional, live stream of measured IMU sensor and battery state data reflecting the real physical state of this specific hardware unit.
 
-- **Digital Master**: The simulation of the physical system defining how balancing robot is expected to behave under certain closed-loop control algorithm.
+- **Digital Master**: The underlying version-controlled artifacts of the SoI (SysML v2 architecture, parametric URDF geometry, and state-space dynamics model) that drive the simulation of the physical system defining how the balancing robot is expected to behave under a given closed-loop control algorithm.
 
-- **Digital Twin**: The bidirectional integration of the Digital Master and Digital Shadow that compares expected model behavior against measured sensor data in real time to compare the control algorithm effectiveness.
+- **Digital Twin**: The bidirectional integration of the Digital Master and Digital Shadow. It compares expected model behavior against measured sensor data in real time to evaluate the control algorithm effectiveness and also switch the control algorithms in the physical system and the simulation.
+
+## 2. Stakeholder Needs & Hard Constrains
+
+### 2.1. Stakeholder Register
+| ID    | Stakeholder             | Primary Interest    |
+| ----- | ----------------------- | ------------------- |
+| SH-01 | Project Owner (Me)      | Learn and implement MBSE, embedded C++ and ROS2 within home environtment, budget constraints, and time limit. |
+| SH-02 | Technical Reviewer      | Evaluates engineering methodology, tracability from architecture to code, and verifiable test proof in Git. |
+| SH-03 | Human Operator (Me)     | Runs and tests the hardware safely on the desk or floor without electrical hazard and complex setup. |
+
+### 2.2. Stakeholder Needs
+
+| ID     | Source      | Stakeholder Need Statement    |
+| ------ | ----------- | ----------------------------- |
+| STK-01 |
+
+### 2.3. Hard Constraints
