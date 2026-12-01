@@ -1,0 +1,19 @@
+# ROS 2 colcon workspace artifacts
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# ESP32 Firmware (PlatformIO / ESP-IDF)
+firmware/.pio/
+firmware/build/
+firmware/sdkconfig.old
+
+# Large telemetry recordings
+*.mcap
+*.db3
+
+# Python / IDE / OS
+__pycache__/
+*.pyc
+.vscode/
+.DS_Store
