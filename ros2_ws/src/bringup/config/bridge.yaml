@@ -1,0 +1,5 @@
+foxglove_bridge:
+  ros__parameters:
+    port: 8766
+    address: "0.0.0.0"
+    topic_whitelist: [".*"]
